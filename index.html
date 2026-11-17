@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmatch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Bookmatch</h1>
+  </header>
+
+  <main>
+    <section class="outils" aria-label="Recherche">
+      <label for="recherche">Chercher un livre ou un auteur</label>
+      <input type="search" id="recherche">
+      <p id="aucun-resultat" hidden>Aucun livre ne correspond à votre recherche.</p>
+    </section>
+
+    <form id="proposer">
+      <h2>Proposer un livre</h2>
+      <label for="champ-titre">Titre du livre</label>
+      <input type="text" id="champ-titre" name="titre">
+      <label for="champ-auteur">Auteur ou autrice</label>
+      <input type="text" id="champ-auteur" name="auteur">
+      <p id="erreurs" aria-live="polite"></p>
+      <button type="submit">Proposer</button>
+    </form>
+
+    <p id="etat" role="status"></p>
+
+    <section id="liste-cartes" class="cartes-grille" aria-label="Livres"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 — Manon</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
