@@ -9,35 +9,181 @@
 </head>
 <body>
 
-  <header>
-    <h1>Bookmatch</h1>
-  </header>
-
   <main>
-    <section class="outils" aria-label="Recherche">
-      <label for="recherche">Chercher un livre ou un auteur</label>
-      <input type="search" id="recherche">
-      <p id="aucun-resultat" hidden>Aucun livre ne correspond à votre recherche.</p>
+
+    <!-- ===== Écran 1 : Accueil ===== -->
+    <section id="ecran-accueil" class="ecran" aria-labelledby="titre-accueil">
+      <header class="entete">
+        <h1 id="titre-accueil" tabindex="-1">Bonsoir !</h1>
+        <p class="entete-texte" id="question-du-moment">Qu'est-ce qui te ferait envie ce soir ?</p>
+
+        <!-- Le filtre (semaine 12) : un clic ouvre les choix à cocher -->
+        <button type="button" id="ouvrir-choix" class="recherche" aria-haspopup="dialog" aria-label="Choisir mes critères">
+          <span class="recherche-texte">Un livre doux, court, qui voyage…</span>
+          <span class="recherche-go">
+            <img src="icones/fleche.svg" alt="" width="24" height="24">
+          </span>
+        </button>
+      </header>
+
+      <div class="contenu">
+        <div class="titre-section">
+          <h2>Pour ta soirée</h2>
+          <button type="button" id="tout-voir" class="lien-souligne">Tout voir</button>
+        </div>
+
+        <p id="etat" role="status"></p>
+        <p id="aucun-resultat" class="message" hidden>Aucun livre ne correspond exactement à ces critères. Essaie d'en retirer un ou deux.</p>
+        <div id="liste-cartes" class="grille"></div>
+        <p class="credit">Couvertures : <a href="https://openlibrary.org">Open Library</a></p>
+      </div>
     </section>
 
-    <form id="proposer">
-      <h2>Proposer un livre</h2>
-      <label for="champ-titre">Titre du livre</label>
-      <input type="text" id="champ-titre" name="titre">
-      <label for="champ-auteur">Auteur ou autrice</label>
-      <input type="text" id="champ-auteur" name="auteur">
-      <p id="erreurs" aria-live="polite"></p>
-      <button type="submit">Proposer</button>
-    </form>
+    <!-- ===== Écran 2 : Résultats ===== -->
+    <section id="ecran-resultats" class="ecran" aria-labelledby="titre-resultats" hidden>
+      <div class="barre-haut">
+        <button type="button" id="recommencer" class="bouton-rond" aria-label="Recommencer : effacer mes critères">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chips" id="chips-resultats" role="group" aria-label="Tes critères"></div>
+      </div>
 
-    <p id="etat" role="status"></p>
+      <div class="contenu">
+        <h1 id="titre-resultats" class="grand-titre" tabindex="-1">Voici tes livres</h1>
+        <p id="sous-titre-resultats" class="sous-titre" role="status"></p>
+        <p id="aucun-match" class="message" hidden>Aucun livre ne correspond exactement à ces critères. Essaie d'en retirer un ou deux.</p>
+        <div id="liste-resultats" class="liste"></div>
+      </div>
+    </section>
 
-    <section id="liste-cartes" class="cartes-grille" aria-label="Livres"></section>
+    <!-- ===== Écran 3 : Fiche d'un livre ===== -->
+    <section id="ecran-fiche" class="ecran" aria-labelledby="fiche-titre" hidden>
+      <div class="barre-haut">
+        <button type="button" id="retour" class="bouton-rond" aria-label="Retour">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chips" id="chips-fiche" role="group" aria-label="Tes critères"></div>
+      </div>
+
+      <div class="contenu">
+        <article class="bloc fiche-haut">
+          <div id="fiche-couverture"></div>
+          <div class="fiche-infos">
+            <h1 id="fiche-titre" tabindex="-1"></h1>
+            <p id="fiche-auteur" class="auteur"></p>
+            <ul id="fiche-tags" class="tags"></ul>
+            <button type="button" id="bouton-adore" class="bouton-plein" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path class="coeur" d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span id="texte-adore">J'adore</span>
+            </button>
+            <button type="button" id="bouton-lu" class="bouton-contour" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 4h12v16H6zM6 15h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span id="texte-lu">Déjà lu</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="bloc fiche-histoire">
+          <h2>L'histoire</h2>
+          <p id="fiche-resume"></p>
+          <div class="pourquoi-toi">
+            <h3>Pourquoi ce livre pour toi ?</h3>
+            <ul id="fiche-coches" class="coches"></ul>
+          </div>
+        </article>
+
+        <!-- Formulaire (semaine 12) : l'avis de la persona sur ce livre -->
+        <form id="avis" class="bloc fiche-avis" novalidate>
+          <h2>Ton avis</h2>
+
+          <fieldset class="etoiles">
+            <legend>Ta note</legend>
+            <input type="radio" id="note-1" name="note" value="1">
+            <label for="note-1"><span aria-hidden="true">★</span><span class="cache">1 étoile sur 5</span></label>
+            <input type="radio" id="note-2" name="note" value="2">
+            <label for="note-2"><span aria-hidden="true">★</span><span class="cache">2 étoiles sur 5</span></label>
+            <input type="radio" id="note-3" name="note" value="3">
+            <label for="note-3"><span aria-hidden="true">★</span><span class="cache">3 étoiles sur 5</span></label>
+            <input type="radio" id="note-4" name="note" value="4">
+            <label for="note-4"><span aria-hidden="true">★</span><span class="cache">4 étoiles sur 5</span></label>
+            <input type="radio" id="note-5" name="note" value="5">
+            <label for="note-5"><span aria-hidden="true">★</span><span class="cache">5 étoiles sur 5</span></label>
+          </fieldset>
+
+          <label for="champ-commentaire">Ton avis en quelques mots</label>
+          <textarea id="champ-commentaire" name="commentaire" rows="3" maxlength="300"></textarea>
+
+          <p id="erreurs" aria-live="polite"></p>
+          <div class="avis-boutons">
+            <button type="submit" class="bouton-plein">Enregistrer mon avis</button>
+            <button type="button" id="supprimer-avis" class="lien-souligne" hidden>Supprimer</button>
+          </div>
+          <p id="confirmation" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Écran : Coups de cœur et Déjà lus ===== -->
+    <section id="ecran-liste" class="ecran" aria-labelledby="titre-liste" hidden>
+      <div class="contenu contenu-haut">
+        <h1 id="titre-liste" class="grand-titre" tabindex="-1"></h1>
+        <p id="sous-titre-liste" class="sous-titre"></p>
+        <div id="liste-perso" class="liste"></div>
+      </div>
+    </section>
+
+    <!-- ===== Écran : Mon espace (formulaire de la semaine 12) ===== -->
+    <section id="ecran-profil" class="ecran" aria-labelledby="titre-profil" hidden>
+      <div class="contenu contenu-haut">
+        <h1 id="titre-profil" class="grand-titre" tabindex="-1">Mon espace</h1>
+        <p id="sous-titre-profil" class="sous-titre"></p>
+
+        <h2 class="titre-avis">Mes avis</h2>
+        <div id="liste-avis" class="liste"></div>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <p>© 2026 — Manon</p>
-  </footer>
+  <!-- Le panneau des choix à cocher (s'ouvre depuis la barre de recherche) -->
+  <dialog id="panneau-choix" class="panneau" aria-labelledby="titre-choix">
+    <form method="dialog" id="form-choix">
+      <div class="panneau-entete">
+        <h2 id="titre-choix">Qu'est-ce qui te ferait envie ?</h2>
+        <button type="button" id="fermer-choix" class="bouton-rond bouton-rond-petit" aria-label="Fermer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Les groupes de cases sont fabriqués par app.js à partir de « choix » -->
+      <div id="groupes-choix"></div>
+
+      <div class="panneau-pied">
+        <button type="button" id="effacer-choix" class="lien-souligne">Tout effacer</button>
+        <button type="submit" id="voir-resultats" class="bouton-plein">Voir les livres</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Barre de navigation du bas, comme sur la maquette -->
+  <nav class="barre-nav" aria-label="Navigation principale">
+    <button type="button" data-ecran="accueil" aria-current="page">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M4.5 10.5 12 4l7.5 6.5V20h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="nav-texte">Accueil</span>
+    </button>
+    <button type="button" data-ecran="favoris">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="nav-texte">Coups de cœur</span>
+    </button>
+    <button type="button" data-ecran="lus">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M6 4h12v16H6zM6 15h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="nav-texte">Déjà lus</span>
+    </button>
+    <button type="button" data-ecran="profil">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="nav-texte">Mon espace</span>
+    </button>
+  </nav>
 
   <script src="app.js"></script>
 </body>

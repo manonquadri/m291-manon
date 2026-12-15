@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outil : trouver les couvertures</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="couvertures.css">
+</head>
+<body>
+
+  <header>
+    <h1>Trouver les couvertures</h1>
+    <p>
+      Cet outil cherche la couverture de chaque livre de <code>data.json</code> sur
+      <a href="https://openlibrary.org">Open Library</a>, par titre et auteur.
+      Vérifie chaque couverture : avec les flèches, tu passes à une autre édition ;
+      « Aucune » garde la couverture dessinée de Bookmatch.
+      Si un livre n'est pas trouvé, tape son titre original (souvent anglais)
+      dans « Autre titre à chercher », puis clique sur « Chercher ».
+    </p>
+    <p>
+      À la fin, clique sur « Générer data.json », copie le texte et colle-le
+      à la place de tout le contenu de <code>data.json</code>.
+    </p>
+    <button type="button" id="lancer-sans">Chercher les livres sans couverture</button>
+    <button type="button" id="lancer">Tout rechercher</button>
+    <p id="progression" role="status"></p>
+  </header>
+
+  <main>
+    <ol id="liste"></ol>
+  </main>
+
+  <footer>
+    <button type="button" id="generer">Générer data.json</button>
+    <button type="button" id="copier" hidden>Copier</button>
+    <p id="message" role="status"></p>
+    <label for="resultat">Le nouveau data.json</label>
+    <textarea id="resultat" rows="12" readonly></textarea>
+  </footer>
+
+  <script src="couvertures.js"></script>
+</body>
+</html>
