@@ -31,7 +31,7 @@ Liens utiles : [brief](design/brief.md) · [wireframes](design/README.md) · [ma
 
 - **Ce qu'on a observé :** au test de la note 1, Emma Favre a résumé l'app par « trouver des livres selon un thème » et elle est allée sans hésiter sur la recherche pour trouver un livre mélancolique · [observation](design/observation.md)
 - **Ce que j'ai changé :** comme prévu sur la fiche d'observation (« ajouter le design de la maquette C dans la B »), j'ai repris l'idée de la maquette C que ma critique jugeait la plus claire : un accès direct aux critères. Puisqu'Emma va d'abord sur la recherche, la barre de recherche ouvre maintenant directement le panneau des critères à cocher.
-- **Commit :** COLLER-ICI-L-ADRESSE-DU-COMMIT (le commit « Remplace la recherche libre par des choix à cocher »)
+- **Commit :** [66bf04e](https://github.com/manonquadri/m291-manon/commit/66bf04ea029b1b3e1e202c9856ab4a892da23fc2). Ce changement n'a pas de commit à lui seul : je l'ai envoyé sur GitHub en même temps que d'autres travaux, dans le commit « Ajoute le dossier design (note 1) ». On le voit dans `index.html` (le bouton `#ouvrir-choix` et le panneau `#panneau-choix`) et dans `app.js` (`remplirPanneau`, `appliquerFiltres`).
 - **Avant / après :** avant, la barre de recherche attendait un texte libre qu'il fallait savoir formuler ; après, un clic sur la barre ouvre les cases à cocher, et le bouton dit combien de livres correspondent.
 
 ## 5. Ce qui reste faible

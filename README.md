@@ -100,8 +100,11 @@ Les mouvements sont coupés quand l'appareil demande moins d'animations (`prefer
 
 ## État du projet
 
-- **Fait :** les trois écrans de la maquette, 77 livres chargés par `fetch`, le filtre à cases à cocher avec son message « aucun livre », le formulaire d'avis avec deux règles et `#erreurs`, la sauvegarde dans le navigateur, les couvertures, quatre micro-interactions, l'affichage à 390 px, les icônes SVG, `UX.md` et le plan de test dans `TESTS.md`.
-- **À faire :** publier la dernière version sur mediamatique.ch, faire le test croisé avec un·e camarade puis les deux corrections, rejouer le plan de test, compléter la partie 4 de `UX.md`, et faire la release à la dernière séance.
+*Mis à jour le 22 décembre 2026.*
+
+- **Fait :** les trois écrans de la maquette, 77 livres chargés par `fetch`, le filtre à cases à cocher avec son message « aucun livre », le formulaire d'avis avec deux règles et `#erreurs`, la sauvegarde dans le navigateur, les couvertures, quatre micro-interactions, l'affichage à 390 px, les icônes SVG, le dossier [design/](design/) de la note 1, `UX.md` et le plan de test dans `TESTS.md` (joué en local, 6 cas réussis).
+- **En cours :** publication de la dernière version sur mediamatique.ch, puis test croisé sur le site en ligne.
+- **À faire :** les deux corrections tirées du test croisé (un commit chacune), rejouer le plan de test sur le site en ligne, et la release à la dernière séance.
 
 ## À propos
 
