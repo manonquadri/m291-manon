@@ -15,11 +15,13 @@ Joué le 15.12.2026 sur la version locale (Live Server), à 390 px de large. À 
 
 ## 2. Test croisé reçu
 
-- **Camarade :**
-- **Date :**
+- **Camarade :** Chloé Cardoso
+- **Date :** 22.12.2026
 - **Tâche :** Trouver un livre à lire ce soir selon ton envie du moment, et ouvrir sa fiche.
 - **Observations :**
-- **Réussite :** réussie / réussie avec aide / abandonnée, et en combien de minutes
+  - Sur l'accueil, elle a pensé que la barre de recherche en haut était un champ où on peut écrire.
+  - Petite hésitation sur la fiche d'un livre.
+- **Réussite :** réussie, sans aide, en 1 minute environ (de 9 h 01 à 9 h 02).
 
 ## 3. Ce que j'ai corrigé
 
