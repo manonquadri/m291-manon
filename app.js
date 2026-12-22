@@ -617,6 +617,10 @@ function remplirFicheCriteres() {
 
   const lignes = [];
   const tous = nombreDeCriteres() === 0;
+
+  // Correction du test croisé : sans critère coché, on ne peut pas dire
+  // « pour toi ». Le bloc est donc caché tant que rien n'est coché.
+  document.querySelector(".pourquoi-toi").hidden = tous;
   if (tous || criteres.genre.length > 0) lignes.push(genreAvecArticle(livre.genre));
   if ((tous || criteres.longueur.length > 0) && livre.nbPages > 0) {
     lignes.push(longueurDe(livre) === "court" ? "Moins de 300\u00a0p" : "300\u00a0p et +");
