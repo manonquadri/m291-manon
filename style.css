@@ -206,7 +206,9 @@ main {
   color: var(--color-text-on-dark-muted);
 }
 
-/* La barre de recherche en pilule blanche : un clic ouvre les choix */
+/* La barre de recherche en pilule blanche : un clic ouvre les choix.
+   Correction du test croisé : le texte est en gras et en bleu nuit, comme un bouton,
+   et non plus en gris comme un texte d'exemple dans un champ à remplir. */
 .recherche {
   position: relative;
   display: flex;
@@ -216,8 +218,9 @@ main {
   margin-top: 18px;
   padding: 0 56px 0 46px;
   border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-size: 16px;
+  font-weight: 700;
   text-align: left;
   background:
     url("icones/loupe.svg") 16px center / 22px no-repeat,
