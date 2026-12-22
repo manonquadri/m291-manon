@@ -27,16 +27,18 @@ Joué le 15.12.2026 sur la version locale (Live Server), à 390 px de large. À 
 
 | Problème | Gravité | Commit |
 | --- | --- | --- |
-| | | |
-| | | |
+| Sur l'accueil, Chloé a cru que la barre de recherche était un champ où écrire : le texte gris « Un livre doux, court, qui voyage… » ressemblait à un exemple à remplacer. La barre dit maintenant « Choisis tes critères », en gras et en bleu nuit, comme un bouton. | Moyenne : elle a réussi, mais en partant d'une fausse idée | [24f6b1e](https://github.com/manonquadri/m291-manon/commit/24f6b1e605090082273cad239a7935056a7041fa) |
+| Sur la fiche, elle a hésité devant « Pourquoi ce livre pour toi ? » : ouvert depuis l'accueil, sans aucun critère coché, le bloc disait quand même « pour toi ». Il est maintenant caché tant qu'aucun critère n'est coché. | Faible : petite hésitation, sans blocage | [66b8e06](https://github.com/manonquadri/m291-manon/commit/66b8e0600d4db28356f4cb3700865736cf471f37) |
 
 ## 4. Nouveau test
 
+Rejoué le 22.12.2026 sur le site en ligne, [mquadri.eleves.mediamatique.ch/bookmatch](https://mquadri.eleves.mediamatique.ch/bookmatch/), après les deux corrections, à 390 px de large, avec un stockage du navigateur vide (comme en navigation privée). Aucun fichier introuvable, pas de défilement de côté, `lang="fr"`.
+
 | N° | Avant | Après | OK ? |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
+| 1 | Le bouton dit « Voir les 5 livres » ; 5 romantasy qui parlent d'amour | Identique : « Voir les 5 livres », « Voici 5 livres pour toi », les mêmes 5 livres. La barre dit maintenant « Choisis tes critères » ; sur la fiche de *Caraval*, « Pourquoi ce livre pour toi ? » affiche « Une romantasy » et « Parle d'amour » | Oui |
+| 2 | « Aucun livre, retire un critère » et le message « aucun livre » | Identique : « Aucun livre, retire un critère », puis « Aucun livre ne correspond exactement à ces critères. Essaie d'en retirer un ou deux. » | Oui |
+| 3 | Deux messages dans `#erreurs`, sans `alert` | Identique, sans fenêtre `alert`. La fiche de *L'Étranger*, ouverte depuis l'accueil sans critère, n'affiche plus « Pourquoi ce livre pour toi ? » | Oui |
+| 4 | 9 caractères refusés, 10 acceptés | Identique : 9 refusés avec le message d'erreur, 10 acceptés avec « Merci ! Ton avis est enregistré dans « Mon espace ». » | Oui |
+| 5 | 12 espaces refusés | Identique : « Erreur : Écris au moins 10 caractères pour expliquer ton avis. » | Oui |
+| 6 | L'avis reste après le rechargement, avec ses accents | Identique : après rechargement, « Mon espace » affiche « 1 avis donné », « « ÉNORME coup de cœur, à relire ! » » et ★★★★☆ | Oui |

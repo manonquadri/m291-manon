@@ -2,7 +2,7 @@
 
 Bookmatch aide Élise, étudiante qui lit le soir entre deux révisions, à trouver vite un livre qui correspond à son envie du moment, avec pour chaque livre une explication du « pourquoi ».
 
-Site : ADRESSE-DU-SITE
+Site : https://mquadri.eleves.mediamatique.ch/bookmatch/
 
 Dossier design (note 1) : [design/](design/) · [persona](design/persona.pdf) · [user flow](design/user-flow.pdf) · [brief](design/brief.md) · [maquette finale](design/maquette-finale.html) · [choix de la maquette](design/choix.md) · [contrastes](design/contrastes.md) · [observation](design/observation.md)
 
@@ -102,9 +102,8 @@ Les mouvements sont coupés quand l'appareil demande moins d'animations (`prefer
 
 *Mis à jour le 22 décembre 2026.*
 
-- **Fait :** les trois écrans de la maquette, 77 livres chargés par `fetch`, le filtre à cases à cocher avec son message « aucun livre », le formulaire d'avis avec deux règles et `#erreurs`, la sauvegarde dans le navigateur, les couvertures, quatre micro-interactions, l'affichage à 390 px, les icônes SVG, le dossier [design/](design/) de la note 1, `UX.md` et le plan de test dans `TESTS.md` (joué en local, 6 cas réussis).
-- **En cours :** publication de la dernière version sur mediamatique.ch, puis test croisé sur le site en ligne.
-- **À faire :** les deux corrections tirées du test croisé (un commit chacune), rejouer le plan de test sur le site en ligne, et la release à la dernière séance.
+- **Fait :** les trois écrans de la maquette, 77 livres chargés par `fetch`, le filtre à cases à cocher avec son message « aucun livre », le formulaire d'avis avec deux règles et `#erreurs`, la sauvegarde dans le navigateur, les couvertures, quatre micro-interactions, l'affichage à 390 px, les icônes SVG, le dossier [design/](design/) de la note 1, `UX.md`, le site publié sur mediamatique.ch, le test croisé de Chloé Cardoso, ses deux corrections et le plan de test rejoué en ligne (6 cas réussis, voir `TESTS.md`).
+- **À faire :** la release à la dernière séance.
 
 ## À propos
 
